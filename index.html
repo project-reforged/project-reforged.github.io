@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Reforged</title>
+<meta name="description" content="고전 게임을 AI로 다시 다듬는 팬메이드 프로젝트 Project Reforged.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Project Reforged">
+<meta property="og:title" content="Project Reforged">
+<meta property="og:description" content="고전 게임을 AI로 다시 다듬는 팬메이드 프로젝트">
+<meta property="og:url" content="https://project-reforged.github.io/">
+<meta property="og:image" content="https://project-reforged.github.io/img/trailer.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=New+Rocker&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 팀 메인: 프로젝트 소개 페이지(fd2r)의 테마 B와 같은 색 · 같은 헤더 */
+:root {
+  --bg: #09090b;
+  --band: #0f0f12;
+  --panel: #141418;
+  --panel-hi: #1c1c22;
+  --line: #2a2a32;
+  --fg: #f2efe9;
+  --mute: #b3ada4;
+  --gold: #ff8a3d;
+  --ember: #ff7a2f;
+  --brand: "New Rocker", Georgia, serif;
+  --wrap: 1040px;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.7 "Noto Sans KR", system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+a { color: var(--gold); }
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+}
+.team { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(9, 9, 11, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.team .wrap { display: flex; align-items: center; gap: 24px; min-height: 56px; flex-wrap: wrap; }
+.team .brand { font: 400 22px/1 var(--brand); color: var(--gold); letter-spacing: 0.04em; text-decoration: none; padding-block: 10px; }
+.team nav { display: flex; gap: 4px; align-self: stretch; }
+.team nav a { display: flex; align-items: center; padding: 0 14px; color: var(--mute); text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 2px solid transparent; }
+.team nav a:hover { color: var(--fg); }
+
+.hero { padding-block: 72px 56px; text-align: center; background: radial-gradient(60% 80% at 50% 0%, rgba(255, 122, 47, 0.14), transparent 70%); }
+.hero h1 { margin: 0; font: 400 clamp(40px, 7vw, 64px)/1.1 var(--brand); color: var(--gold); letter-spacing: 0.03em; }
+.hero p { margin: 14px auto 0; max-width: 30em; font-size: clamp(16px, 2.2vw, 19px); color: var(--fg); text-wrap: balance; }
+
+section { padding-block: 44px; border-top: 1px solid #1b1b21; }
+h2 { margin: 0 0 20px; font-size: 24px; font-weight: 900; }
+h3 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.35; }
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s;
+}
+.project:hover { border-color: var(--gold); }
+.project img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+.project .body { padding: 24px 26px; display: flex; flex-direction: column; gap: 10px; }
+.project .sub { margin: 0; color: var(--mute); font-size: 14px; }
+.project .desc { margin: 0; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.25); color: var(--fg); }
+.chip.trial { background: var(--ember); border-color: var(--ember); color: #160a02; }
+.go { margin-top: auto; align-self: flex-start; padding: 10px 20px; border-radius: 999px; background: var(--ember); color: #160a02; font-weight: 700; font-size: 15px; }
+.project:hover .go { background: #ff9a5c; }
+@media (max-width: 720px) {
+  .project { grid-template-columns: 1fr; }
+  .project .body { padding: 20px; }
+}
+
+.legal { font-size: 60%; color: var(--mute); }
+.legal h2 { font-size: 20px; margin-bottom: 8px; color: var(--fg); }
+.legal ul { margin: 0; padding-left: 1.2em; }
+
+footer { border-top: 1px solid #1b1b21; padding-block: 22px 32px; font-size: 60%; color: var(--mute); }
+footer .wrap { display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+footer small { font-size: inherit; }
+</style>
+</head>
+<body>
+
+<header class="team">
+  <div class="wrap">
+    <a class="brand" href="./">Project Reforged</a>
+    <nav aria-label="프로젝트">
+      <a href="fd2r/">용의 기사 2 리포지드 버전</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Project Reforged</h1>
+      <p>고전 게임을 AI로 다시 다듬는 팬메이드 프로젝트</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>프로젝트</h2>
+      <a class="project" href="fd2r/">
+        <img src="img/trailer-800.webp" srcset="img/trailer-800.webp 800w, img/trailer.webp 1280w" sizes="(max-width: 720px) 100vw, 540px" width="1280" height="720" alt="용의 기사 2 리포지드 버전 트레일러 썸네일">
+        <div class="body">
+          <div class="chips"><span class="chip trial">체험판 공개</span><span class="chip">Windows · Android</span></div>
+          <h3>용의 기사 2 리포지드 버전</h3>
+          <p class="sub">팬메이드 AI 리마스터 프로젝트</p>
+          <p class="desc">DOS 한국어판 「용의 기사 2」(1995)를 HD 그래픽과 새 조작 방식, 새로 그린 초상화로 다시 다듬었습니다. 지금 1~5장 체험판을 받을 수 있습니다.</p>
+          <span class="go">소개 · 다운로드</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="legal">
+    <div class="wrap">
+      <h2>안내</h2>
+      <ul>
+        <li>Project Reforged는 비공식 팬 프로젝트이며, 각 원작의 개발사 · 유통사 · IP 보유자와 무관합니다.</li>
+        <li>모든 프로젝트는 영리를 목적으로 하지 않으며, 판매나 유료 배포를 금지합니다.</li>
+        <li>원작의 모든 권리는 원작자와 원작 IP 보유자에게 있습니다. 원작 파일은 배포하지 않습니다.</li>
+        <li>IP 권리자의 요청이 있으면 해당 프로젝트의 배포를 중단합니다.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>문의 cmaknight@gmail.com</span>
+    <small>© Project Reforged · 비공식 비영리 팬 프로젝트</small>
+  </div>
+</footer>
+
+<script data-goatcounter="https://projectreforged.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
